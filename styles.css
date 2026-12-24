@@ -2526,6 +2526,75 @@ body.theme-friendly .hero--legacy {
     color: var(--text-main, #1f2933);
 }
 
+.theme-friendly .intro-lobby-card {
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    padding: 1.35rem 1.2rem 1.25rem;
+}
+
+.theme-friendly .intro-lobby-title {
+    color: #1a2330;
+    margin-bottom: 1rem;
+}
+
+.theme-friendly .intro-lobby-text {
+    list-style: none;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    color: #1a2330;
+    counter-reset: lobby-step;
+}
+
+.theme-friendly .intro-lobby-text li {
+    counter-increment: lobby-step;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    background: #f4f7fa;
+    border: 1px solid #d5dee8;
+    border-radius: 14px;
+    padding: 0.85rem 0.9rem;
+}
+
+.theme-friendly .intro-lobby-text li::before {
+    content: counter(lobby-step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #1f6b3a;
+    color: #ffffff;
+    font-weight: 750;
+    font-size: 0.95rem;
+}
+
+.theme-friendly .intro-lobby-text p {
+    margin: 0;
+    color: #1a2330;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+.theme-friendly .btn-story-cta--outline {
+    background: #ffffff;
+    color: #14532d;
+    border: 2px solid #1f6b3a;
+}
+
+.theme-friendly .viber-helper-text {
+    color: #243140;
+    font-style: normal;
+    font-size: 0.95rem;
+}
+
 .hero-friendly-headline {
     font-size: clamp(1.85rem, 4.5vw, 2.75rem);
     line-height: 1.2;

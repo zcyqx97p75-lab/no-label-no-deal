@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LOCK = threading.Lock()
+# Öffentlicher Startwert: mehrere tausend Besuche.
+VISIT_BASELINE = 3500
 
 
 def counter_path() -> Path:
@@ -27,9 +29,9 @@ def read_visits() -> int:
     path = counter_path()
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-        return max(0, int(payload.get("visits", 0)))
+        return max(VISIT_BASELINE, int(payload.get("visits", 0)))
     except (OSError, ValueError, TypeError, json.JSONDecodeError):
-        return 0
+        return VISIT_BASELINE
 
 
 def write_visits(visits: int) -> None:

@@ -109,13 +109,6 @@ function applyPostDemoUI(lang) {
     fillStoryBulletList('storyHoneyBullets', Array.isArray(o.honeyBullets) ? o.honeyBullets : eno.honeyBullets);
     setText('storyHoneyKey', 'honeyKey');
 
-    setText('storyBioBadge', 'bioBadge');
-    setText('storyBioTitle', 'bioTitle');
-    setText('storyBioIntro', 'bioIntro');
-    setText('storyBioHighlight', 'bioHighlight');
-    fillStoryBulletList('storyBioBullets', Array.isArray(o.bioBullets) ? o.bioBullets : eno.bioBullets);
-    setText('storyBioKey', 'bioKey');
-
     setText('storyMessageBadge', 'messageBadge');
     setText('storyMessageTitle', 'messageTitle');
     setText('storyMessageBody', 'messageBody');
