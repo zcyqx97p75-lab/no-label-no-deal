@@ -686,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // CSV laden und parsen
 async function loadMandatare() {
     try {
-        const response = await fetch('EU_Parlamentarier_aktuell_mit_Mail.csv');
+        const response = await fetch('EU_Parlamentarier_aktuell_mit_Mail.csv?v=20261224b');
         const text = await response.text();
         const lines = text.split('\n');
         
@@ -1197,6 +1197,18 @@ function showContactsSection() {
     }, 100);
 }
 
+function pinBernhuberLast(list) {
+    const index = list.findIndex((m) => m.land === 'Österreich' && /bernhuber/i.test(m.name || ''));
+    if (index < 0) return;
+    const [bernhuber] = list.splice(index, 1);
+    let lastAustrian = -1;
+    list.forEach((m, i) => {
+        if (m.land === 'Österreich') lastAustrian = i;
+    });
+    if (lastAustrian < 0) list.push(bernhuber);
+    else list.splice(lastAustrian + 1, 0, bernhuber);
+}
+
 function filterMandatare() {
     const searchTerm = document.getElementById('searchInput').value.toLowerCase();
     const countryFilter = document.getElementById('countryFilter').value;
@@ -1236,6 +1248,7 @@ function filterMandatare() {
             return a.land.localeCompare(b.land);
         }
     });
+    pinBernhuberLast(filtered);
     
     displayMandatare(filtered);
 }
