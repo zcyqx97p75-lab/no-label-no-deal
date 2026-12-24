@@ -3120,6 +3120,11 @@ body.theme-friendly .hero--legacy {
     color: #1f6b3a;
 }
 
+.theme-friendly .story-bullets,
+.theme-friendly .story-bullets li {
+    color: #1a2330;
+}
+
 .theme-friendly .story-highlight {
     background: #e7f6ec;
     color: #14532d;
