@@ -13,7 +13,7 @@ module.exports = defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'python3 -m http.server 4173',
+    command: 'PORT=4173 python3 server.py',
     cwd: path.join(__dirname, '..'),
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: true,

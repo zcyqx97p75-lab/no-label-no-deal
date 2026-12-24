@@ -27,6 +27,9 @@ styles_temp.css
 # Plan files (optional - can be included if needed)
 .cursor/plans/
 
+# Lokaler Besucherzähler
+data/
+
 # Node / Playwright
 node_modules/
 test-results/

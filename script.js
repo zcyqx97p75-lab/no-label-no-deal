@@ -576,21 +576,7 @@ function updateUITexts(lang) {
         if (datenschutzLink) datenschutzLink.textContent = getTranslation(lang, 'datenschutz');
     }
     
-    // Counter
-    const counterText = document.querySelector('.counter-text');
-    const counterDetail = document.getElementById('counterDetail');
-    if (counterText && counter) {
-        const formattedCount = formatNumber(counter);
-        counterText.innerHTML = getTranslation(lang, 'counterText', { count: formattedCount });
-    }
-    if (counterDetail && (counterFarmer > 0 || counterConsumer > 0)) {
-        const farmerLabel = getTranslation(lang, 'farmer');
-        const consumerLabel = getTranslation(lang, 'consumer');
-        const formattedFarmer = formatNumber(counterFarmer);
-        const formattedConsumer = formatNumber(counterConsumer);
-        counterDetail.textContent = `(${farmerLabel}: ${formattedFarmer}, ${consumerLabel}: ${formattedConsumer})`;
-        counterDetail.style.display = 'block';
-    }
+    updateCounter();
 
     if (isPostDemoPhase()) {
         applyPostDemoUI(lang);
@@ -662,8 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadMandatare();
     initEventListeners();
     startTextRotation();
-    loadCounter();
-    updateCounter();
+    recordVisit();
     loadPetitionContent();
     initPetitionNavigation();
     // Counter bereits beim Laden anzeigen
@@ -1433,11 +1418,6 @@ function openMailtoFromCompose() {
     }
     const subject = encodeURIComponent((document.getElementById('composeSubject') || {}).value || 'NO LABEL NO DEAL');
     const body = encodeURIComponent(bodyText);
-    if (selectedRole === 'farmer') counterFarmer++;
-    else if (selectedRole === 'consumer') counterConsumer++;
-    counter++;
-    saveCounter();
-    updateCounter();
     setEmailRateLimit(email);
     updateRateLimitUI();
     unlockShareBarAfterContact();
@@ -1548,16 +1528,6 @@ function sendEmail() {
         mailtoLink += `&body=${body}`;
     }
     
-    // Counter erhöhen beim E-Mail-Versand
-    if (selectedRole === 'farmer') {
-        counterFarmer++;
-    } else if (selectedRole === 'consumer') {
-        counterConsumer++;
-    }
-    counter++;
-    saveCounter();
-    updateCounter();
-
     // Rate-Limit setzen (clientseitig)
     setEmailRateLimit(email);
     updateRateLimitUI();
@@ -1598,16 +1568,6 @@ function sendEmailToSingleRecipient(email, sendBtn) {
         mailtoLink += `&body=${body}`;
     }
     
-    // Counter erhöhen beim E-Mail-Versand
-    if (selectedRole === 'farmer') {
-        counterFarmer++;
-    } else if (selectedRole === 'consumer') {
-        counterConsumer++;
-    }
-    counter++;
-    saveCounter();
-    updateCounter();
-
     // Rate-Limit setzen (clientseitig)
     setEmailRateLimit(email);
     if (sendBtn) {
@@ -1853,26 +1813,37 @@ function updateCounter() {
     const counterText = document.querySelector('.counter-text');
     const counterDetail = document.getElementById('counterDetail');
     const counterSection = document.getElementById('counterSection');
-    
+
     if (counterText) {
         const formattedCount = formatNumber(counter);
         counterText.innerHTML = getTranslation(lang, 'counterText', { count: formattedCount });
-        console.log('Counter aktualisiert:', counter);
     }
-    
-    // Sicherstellen, dass Counter-Section sichtbar ist
+
     if (counterSection) {
         counterSection.style.display = 'block';
     }
-    
-    // Detail-Anzeige für Landwirt/Konsument (optional - kann später ausgeblendet werden)
-    if (counterDetail && (counterFarmer > 0 || counterConsumer > 0)) {
-        const farmerLabel = getTranslation(lang, 'farmer');
-        const consumerLabel = getTranslation(lang, 'consumer');
-        const formattedFarmer = formatNumber(counterFarmer);
-        const formattedConsumer = formatNumber(counterConsumer);
-        counterDetail.textContent = `(${farmerLabel}: ${formattedFarmer}, ${consumerLabel}: ${formattedConsumer})`;
-        counterDetail.style.display = 'block';
+
+    if (counterDetail) {
+        counterDetail.style.display = 'none';
+        counterDetail.textContent = '';
+    }
+}
+
+async function recordVisit() {
+    const alreadyCounted = sessionStorage.getItem('nlndVisitCounted') === '1';
+    try {
+        const response = await fetch('/api/visits', {
+            method: alreadyCounted ? 'GET' : 'POST',
+            cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('visit counter unavailable');
+        const payload = await response.json();
+        counter = Number(payload.visits) || 0;
+        if (!alreadyCounted) sessionStorage.setItem('nlndVisitCounted', '1');
+        updateCounter();
+    } catch (error) {
+        console.error('Besucherzähler nicht erreichbar:', error);
+        updateCounter();
     }
 }
 
