@@ -341,9 +341,75 @@ function detectBrowserLanguage() {
 }
 
 // UI-Texte aktualisieren
+const COUNTRY_ISO = {
+    'Deutschland': 'DE', 'Österreich': 'AT', 'Belgien': 'BE', 'Bulgarien': 'BG', 'Dänemark': 'DK',
+    'Estland': 'EE', 'Finnland': 'FI', 'Frankreich': 'FR', 'Griechenland': 'GR', 'Irland': 'IE',
+    'Italien': 'IT', 'Kroatien': 'HR', 'Lettland': 'LV', 'Litauen': 'LT', 'Luxemburg': 'LU',
+    'Malta': 'MT', 'Niederlande': 'NL', 'Polen': 'PL', 'Portugal': 'PT', 'Rumänien': 'RO',
+    'Schweden': 'SE', 'Slowakei': 'SK', 'Slowenien': 'SI', 'Spanien': 'ES', 'Tschechien': 'CZ',
+    'Ungarn': 'HU', 'Zypern': 'CY'
+};
+
+function countryDisplayName(germanName, lang) {
+    const iso = COUNTRY_ISO[germanName];
+    if (!iso || !germanName) return germanName || '';
+    try {
+        return new Intl.DisplayNames([lang || 'de'], { type: 'region' }).of(iso) || germanName;
+    } catch (err) {
+        return germanName;
+    }
+}
+
+function applyCountryOptionLabels(lang) {
+    const countrySelect = document.getElementById('country');
+    if (countrySelect) {
+        Array.from(countrySelect.options).forEach((option) => {
+            if (!option.value) return;
+            option.textContent = countryDisplayName(option.value, lang);
+        });
+    }
+    const countryFilter = document.getElementById('countryFilter');
+    if (countryFilter) {
+        Array.from(countryFilter.options).forEach((option) => {
+            if (!option.value) return;
+            option.textContent = countryDisplayName(option.value, lang);
+        });
+    }
+}
+
+function applyShareBarTexts(lang) {
+    const title = document.getElementById('shareBarTitle');
+    if (title) title.textContent = getTranslation(lang, 'shareBarTitle');
+    const shareBtn = document.getElementById('shareWhatsAppMain');
+    if (shareBtn) {
+        const span = shareBtn.querySelector('span');
+        if (span) span.textContent = getTranslation(lang, 'shareWhatsAppMain');
+    }
+    const copyBtn = document.getElementById('copyLinkMain');
+    if (copyBtn) {
+        const span = copyBtn.querySelector('span');
+        if (span) span.textContent = getTranslation(lang, 'copyLinkMain');
+    }
+    const viberBtn = document.getElementById('btnViberChannelShareBar');
+    if (viberBtn) {
+        const span = viberBtn.querySelector('span');
+        if (span) span.textContent = getTranslation(lang, 'BTN_VIBER_CHANNEL');
+    }
+}
+
 function updateUITexts(lang) {
     // HTML lang Attribut setzen
     document.documentElement.lang = lang;
+    applyCountryOptionLabels(lang);
+    applyShareBarTexts(lang);
+    const homeFab = document.getElementById('homeFab');
+    if (homeFab) {
+        const homeLabel = getTranslation(lang, 'home');
+        if (homeLabel && homeLabel !== 'home') {
+            homeFab.textContent = homeLabel;
+            homeFab.setAttribute('aria-label', homeLabel);
+        }
+    }
     
     // Hero-Bereich und Intro Lobby
     const introLobbyTitle = document.getElementById('introLobbyTitle');
@@ -409,6 +475,8 @@ function updateUITexts(lang) {
         
         const pleaseSelect = langSection.querySelector('#language option[value=""]');
         if (pleaseSelect) pleaseSelect.textContent = getTranslation(lang, 'pleaseSelect');
+        const pleaseCountry = langSection.querySelector('#country option[value=""]');
+        if (pleaseCountry) pleaseCountry.textContent = getTranslation(lang, 'pleaseSelect');
     }
     
     // Rollenabfrage
@@ -444,7 +512,7 @@ function updateUITexts(lang) {
         const toggleBtn = document.getElementById('toggleAllBtn');
         if (toggleBtn) {
             if (showAllCountries && selectedCountry) {
-                toggleBtn.textContent = getTranslation(lang, 'showOnlyCountry', { country: selectedCountry });
+                toggleBtn.textContent = getTranslation(lang, 'showOnlyCountry', { country: countryDisplayName(selectedCountry, lang) });
             } else {
                 toggleBtn.textContent = getTranslation(lang, 'showAllMEPs');
             }
@@ -560,7 +628,22 @@ function updateUITexts(lang) {
         }
         
         const homeLink = footer.querySelector('a[href="/"], a[href="index.html"]');
-        if (homeLink) homeLink.textContent = getTranslation(lang, 'home');
+        if (homeLink) {
+            const homeLabel = getTranslation(lang, 'home');
+            if (homeLabel && homeLabel !== 'home') homeLink.textContent = homeLabel;
+        }
+
+        const originLink = footer.querySelector('a[href="herkunftskennzeichnung-verarbeitete-lebensmittel.html"]');
+        if (originLink) {
+            const originLabel = getTranslation(lang, 'footerOriginLink');
+            if (originLabel && originLabel !== 'footerOriginLink') originLink.textContent = originLabel;
+        }
+
+        const dossierLink = footer.querySelector('a[href="dossier-ehec-2011.html"]');
+        if (dossierLink) {
+            const dossierLabel = getTranslation(lang, 'footerDossierLink');
+            if (dossierLabel && dossierLabel !== 'footerDossierLink') dossierLink.textContent = dossierLabel;
+        }
         
         const impressumLink = footer.querySelector('a[href="impressum.html"]');
         if (impressumLink) impressumLink.textContent = getTranslation(lang, 'impressum');
@@ -719,7 +802,7 @@ function populateFilters() {
     countries.forEach(country => {
         const option = document.createElement('option');
         option.value = country;
-        option.textContent = country;
+        option.textContent = countryDisplayName(country, selectedLanguage || detectBrowserLanguage());
         countryFilter.appendChild(option);
     });
     
@@ -1091,7 +1174,7 @@ function toggleAllCountries() {
     const btn = document.getElementById('toggleAllBtn');
     const lang = selectedLanguage || detectBrowserLanguage();
     if (showAllCountries && selectedCountry) {
-        btn.textContent = getTranslation(lang, 'showOnlyCountry', { country: selectedCountry });
+        btn.textContent = getTranslation(lang, 'showOnlyCountry', { country: countryDisplayName(selectedCountry, lang) });
     } else {
         btn.textContent = getTranslation(lang, 'showAllMEPs');
     }

@@ -3100,8 +3100,14 @@ body.theme-friendly .hero--legacy {
 
 .theme-friendly .footer {
     background: #e8eef4;
-    color: var(--text-main);
+    color: #1a2330;
     border-top: 1px solid var(--border-soft);
+    padding-bottom: 17rem;
+}
+
+.theme-friendly .footer p,
+.theme-friendly .footer-separator {
+    color: #1a2330;
 }
 
 .theme-friendly .footer a,
@@ -3118,6 +3124,11 @@ body.theme-friendly .hero--legacy {
 
 .theme-friendly .story-badge {
     color: #1f6b3a;
+}
+
+.theme-friendly .story-bullets,
+.theme-friendly .story-bullets li {
+    color: #1a2330;
 }
 
 .theme-friendly .story-highlight {
