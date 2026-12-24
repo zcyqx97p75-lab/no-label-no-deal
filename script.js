@@ -161,13 +161,19 @@ function scrollToSection(id) {
     }
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-offset').trim();
     const offset = parseInt(raw, 10) || 88;
-    const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - offset);
-    window.scrollTo({ top, behavior: 'smooth' });
+    const align = () => {
+        const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - offset);
+        window.scrollTo({ top, behavior: 'instant' });
+    };
+    align();
+    // Nach dem Sprung noch einmal ausrichten, falls sich das Layout verschiebt.
     requestAnimationFrame(() => {
+        align();
         if (typeof el.focus === 'function') {
             try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
         }
     });
+    setTimeout(align, 280);
 }
 window.scrollToSection = scrollToSection;
 

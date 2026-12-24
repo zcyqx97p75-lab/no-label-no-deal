@@ -2504,6 +2504,8 @@ body.theme-friendly .hero--legacy {
 
 .theme-friendly .viber-cta-section {
     background: transparent;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
 }
 
 .theme-friendly .btn-viber-channel {
