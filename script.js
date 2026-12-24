@@ -437,8 +437,16 @@ function updateUITexts(lang) {
     // Kontaktseite
     const contactsSection = document.getElementById('mep-selection');
     if (contactsSection) {
-        const h2 = contactsSection.querySelector('h2');
-        if (h2) h2.textContent = getTranslation(lang, 'contactMEPs');
+        const h2 = contactsSection.querySelector('#mepSelectionHeading');
+        if (h2) h2.textContent = getTranslation(lang, 'chooseMepHeading');
+        const chooseHint = document.getElementById('chooseMepHint');
+        if (chooseHint) chooseHint.textContent = getTranslation(lang, 'chooseMepHint');
+        const templateHeading = document.getElementById('chooseTemplateHeading');
+        if (templateHeading) templateHeading.textContent = getTranslation(lang, 'chooseTemplateHeading');
+        const templateHint = document.getElementById('chooseTemplateHint');
+        if (templateHint) templateHint.textContent = getTranslation(lang, 'chooseTemplateHint');
+        const composeBody = document.getElementById('composeBody');
+        if (composeBody) composeBody.placeholder = getTranslation(lang, 'chooseTemplatePlaceholder');
         
         const toggleBtn = document.getElementById('toggleAllBtn');
         if (toggleBtn) {
@@ -678,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // CSV laden und parsen
 async function loadMandatare() {
     try {
-        const response = await fetch('EU_Parlamentarier_aktuell_mit_Mail.csv');
+        const response = await fetch('EU_Parlamentarier_aktuell_mit_Mail.csv?v=20261224b');
         const text = await response.text();
         const lines = text.split('\n');
         
@@ -794,8 +802,12 @@ function initEventListeners() {
     const composeCopyText = document.getElementById('composeCopyText');
     if (composeCopyText) {
         composeCopyText.addEventListener('click', () => {
-            const text = (document.getElementById('composeBody') || {}).value || '';
+            const text = ((document.getElementById('composeBody') || {}).value || '').trim();
             const lang = selectedLanguage || detectBrowserLanguage();
+            if (!text) {
+                alert(getTranslation(lang, 'selectTemplate'));
+                return;
+            }
             const feedback = document.getElementById('copyFeedback');
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
@@ -1180,8 +1192,21 @@ function showContactsSection() {
         updateCounter();
         filterMandatare();
         showTextSuggestions();
+        if (selectedComposeEmail) renderComposeTemplates();
         scrollToSection('mep-selection');
     }, 100);
+}
+
+function pinBernhuberLast(list) {
+    const index = list.findIndex((m) => m.land === 'Österreich' && /bernhuber/i.test(m.name || ''));
+    if (index < 0) return;
+    const [bernhuber] = list.splice(index, 1);
+    let lastAustrian = -1;
+    list.forEach((m, i) => {
+        if (m.land === 'Österreich') lastAustrian = i;
+    });
+    if (lastAustrian < 0) list.push(bernhuber);
+    else list.splice(lastAustrian + 1, 0, bernhuber);
 }
 
 function filterMandatare() {
@@ -1223,6 +1248,7 @@ function filterMandatare() {
             return a.land.localeCompare(b.land);
         }
     });
+    pinBernhuberLast(filtered);
     
     displayMandatare(filtered);
 }
@@ -1237,8 +1263,9 @@ function displayMandatare(mandatareList) {
     container.classList.add('mandatare-grid');
     
     const lang = selectedLanguage || detectBrowserLanguage();
-    const writeMsg = getTranslation(lang, 'writeMessage') || getTranslation(lang, 'sendEmail');
-    
+    const chooseLabel = getTranslation(lang, 'chooseMepAction');
+    container.classList.toggle('has-selection', !!selectedComposeEmail);
+
     mandatareList.forEach((m, index) => {
         const item = document.createElement('article');
         item.className = 'mandatar-card';
@@ -1248,21 +1275,28 @@ function displayMandatare(mandatareList) {
         const rateLimited = remainingMs > 0;
         const buttonClass = rateLimited ? 'mandatar-email-send-btn btn-card-message is-disabled' : 'mandatar-email-send-btn btn-card-message';
         const buttonDisabled = rateLimited ? 'disabled' : '';
-        const buttonTitle = rateLimited ? getRateLimitMessage(lang, remainingMs) : writeMsg;
+        const buttonTitle = rateLimited ? getRateLimitMessage(lang, remainingMs) : chooseLabel;
         const flag = COUNTRY_FLAGS[m.land] || '🇪🇺';
         const fraction = getFractionDisplayName(m.fraktion, lang);
         const photoSrc = m.photoUrl || MEP_PLACEHOLDER;
+        const isSelected = !!email && email === selectedComposeEmail;
+        if (isSelected) item.classList.add('is-selected');
+        if (rateLimited) item.classList.add('is-rate-limited');
+        item.setAttribute('role', 'button');
+        item.tabIndex = email && !rateLimited ? 0 : -1;
+        item.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        item.setAttribute('aria-label', `${chooseLabel}: ${fullName}`);
         
         item.innerHTML = `
             <label class="mandatar-card-select">
-                <input type="checkbox" id="mandatar-${index}" data-email="${email.replace(/"/g, '&quot;')}" aria-label="${fullName}">
+                <input type="checkbox" id="mandatar-${index}" data-email="${email.replace(/"/g, '&quot;')}" aria-label="${fullName}" ${isSelected ? 'checked' : ''} ${rateLimited || !email ? 'disabled' : ''}>
                 <span class="visually-hidden">${fullName}</span>
             </label>
-            <img class="mandatar-photo" src="${photoSrc.replace(/"/g, '&quot;')}" alt="${fullName.replace(/"/g, '&quot;')}" width="120" height="120" loading="lazy" decoding="async" data-fallback="${MEP_PLACEHOLDER}">
+            <img class="mandatar-photo" src="${photoSrc.replace(/"/g, '&quot;')}" alt="" width="128" height="128" loading="lazy" decoding="async" data-fallback="${MEP_PLACEHOLDER}">
             <h3 class="mandatar-name">${fullName}</h3>
             <p class="mandatar-country"><span aria-hidden="true">${flag}</span> ${m.land || ''}</p>
             <p class="mandatar-fraction">${fraction}</p>
-            ${email ? `<button type="button" class="${buttonClass}" ${buttonDisabled} data-email="${email.replace(/"/g, '&quot;')}" title="${buttonTitle}">${writeMsg}</button>` : ''}
+            ${email ? `<span class="${buttonClass}" data-email="${email.replace(/"/g, '&quot;')}" title="${buttonTitle}">${rateLimited ? buttonTitle : chooseLabel}</span>` : ''}
         `;
         container.appendChild(item);
 
@@ -1274,26 +1308,15 @@ function displayMandatare(mandatareList) {
             });
         }
         
-        if (email) {
-            const sendBtn = item.querySelector('.mandatar-email-send-btn');
-            if (sendBtn) {
-                sendBtn.addEventListener('click', (e) => {
+        if (email && !rateLimited) {
+            const selectThis = () => openComposeForMandatar(m);
+            item.addEventListener('click', selectThis);
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    e.stopPropagation();
-                    openComposeForMandatar(m);
-                });
-            }
-            const checkbox = item.querySelector('input[type="checkbox"]');
-            if (checkbox) {
-                checkbox.addEventListener('change', () => {
-                    if (checkbox.checked) {
-                        document.querySelectorAll('#mandatareList input[type="checkbox"]').forEach((cb) => {
-                            if (cb !== checkbox) cb.checked = false;
-                        });
-                        openComposeForMandatar(m);
-                    }
-                });
-            }
+                    selectThis();
+                }
+            });
         }
     });
 }
@@ -1312,7 +1335,7 @@ function openComposeForMandatar(m) {
 
     if (photo) {
         photo.src = m.photoUrl || MEP_PLACEHOLDER;
-        photo.alt = fullName;
+        photo.alt = '';
         photo.onerror = () => { photo.onerror = null; photo.src = MEP_PLACEHOLDER; };
     }
     if (nameEl) nameEl.textContent = fullName;
@@ -1321,28 +1344,65 @@ function openComposeForMandatar(m) {
         metaEl.textContent = `${flag} ${m.land || ''} · ${getFractionDisplayName(m.fraktion, lang)}`;
     }
     if (subjectEl && !subjectEl.value) subjectEl.value = 'NO LABEL NO DEAL';
-    if (bodyEl) {
-        const checkedSentences = document.querySelectorAll('#sentenceList input[type="checkbox"]:checked');
-        const sentences = Array.from(checkedSentences).map(cb => cb.dataset.sentence.replace(/&quot;/g, '"'));
-        if (sentences.length > 0) {
-            bodyEl.value = sentences.join('\n');
-        } else if (!bodyEl.value) {
-            const suggestions = getTextSuggestions();
-            bodyEl.value = suggestions[0] || '';
-        }
-    }
 
-    // sync checkbox selection to this MEP only
-    document.querySelectorAll('#mandatareList input[type="checkbox"]').forEach((cb) => {
-        cb.checked = cb.dataset.email === selectedComposeEmail;
+    document.querySelectorAll('#mandatareList .mandatar-card').forEach((card) => {
+        const cb = card.querySelector('input[type="checkbox"]');
+        const selected = !!(cb && cb.dataset.email === selectedComposeEmail);
+        if (cb) cb.checked = selected;
+        card.classList.toggle('is-selected', selected);
+        card.setAttribute('aria-pressed', selected ? 'true' : 'false');
     });
+    const list = document.getElementById('mandatareList');
+    if (list) list.classList.add('has-selection');
 
+    renderComposeTemplates();
     panel.hidden = false;
     scrollToSection('message-editor');
-    const subjectElFocus = document.getElementById('composeSubject');
-    if (subjectElFocus) {
-        requestAnimationFrame(() => subjectElFocus.focus({ preventScroll: true }));
+    const templateHeading = document.getElementById('chooseTemplateHeading');
+    if (templateHeading) {
+        templateHeading.setAttribute('tabindex', '-1');
+        requestAnimationFrame(() => templateHeading.focus({ preventScroll: true }));
     }
+}
+
+function renderComposeTemplates() {
+    const list = document.getElementById('composeTemplateList');
+    if (!list) return;
+    const lang = selectedLanguage || detectBrowserLanguage();
+    const suggestions = getTextSuggestions();
+    const bodyEl = document.getElementById('composeBody');
+    const current = bodyEl ? bodyEl.value : '';
+    list.innerHTML = '';
+    suggestions.forEach((sentence, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'compose-template';
+        btn.dataset.index = String(index);
+        if (current && current === sentence) btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', current === sentence ? 'true' : 'false');
+        const label = document.createElement('span');
+        label.className = 'compose-template-label';
+        label.textContent = getTranslation(lang, 'templateLabel', { n: index + 1 });
+        const text = document.createElement('span');
+        text.className = 'compose-template-text';
+        text.textContent = sentence;
+        btn.appendChild(label);
+        btn.appendChild(text);
+        btn.addEventListener('click', () => applyComposeTemplate(sentence));
+        list.appendChild(btn);
+    });
+}
+
+function applyComposeTemplate(sentence) {
+    const bodyEl = document.getElementById('composeBody');
+    if (bodyEl) bodyEl.value = sentence;
+    document.querySelectorAll('#composeTemplateList .compose-template').forEach((btn) => {
+        const text = btn.querySelector('.compose-template-text');
+        const selected = !!(text && text.textContent === sentence);
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+    if (bodyEl) bodyEl.focus({ preventScroll: true });
 }
 
 function getTextSuggestions() {
@@ -1366,8 +1426,12 @@ function openMailtoFromCompose() {
         alert(getRateLimitMessage(lang, remainingMs));
         return;
     }
+    const bodyText = ((document.getElementById('composeBody') || {}).value || '').trim();
+    if (!bodyText) {
+        alert(getTranslation(lang, 'selectTemplate'));
+        return;
+    }
     const subject = encodeURIComponent((document.getElementById('composeSubject') || {}).value || 'NO LABEL NO DEAL');
-    const bodyText = (document.getElementById('composeBody') || {}).value || '';
     const body = encodeURIComponent(bodyText);
     if (selectedRole === 'farmer') counterFarmer++;
     else if (selectedRole === 'consumer') counterConsumer++;
@@ -2093,9 +2157,13 @@ function applyFriendlyStaticTexts(lang) {
         ['enableGoogleTranslateBtn', 'enableGoogleTranslate'],
         ['googleTranslateOptin', 'googleTranslateOptin'],
         ['footerPrivacyLine', 'footerPrivacyLine'],
-        ['flowProgressLang', 'stepOf', { step: 1, total: 3 }],
-        ['flowProgressRole', 'stepOf', { step: 2, total: 3 }],
-        ['flowProgressContacts', 'stepOf', { step: 3, total: 3 }]
+        ['chooseMepHint', 'chooseMepHint'],
+        ['chooseTemplateHeading', 'chooseTemplateHeading'],
+        ['chooseTemplateHint', 'chooseTemplateHint'],
+        ['flowProgressLang', 'stepOf', { step: 1, total: 4 }],
+        ['flowProgressRole', 'stepOf', { step: 2, total: 4 }],
+        ['flowProgressContacts', 'stepOf', { step: 3, total: 4 }],
+        ['flowProgressCompose', 'stepOf', { step: 4, total: 4 }]
     ];
     map.forEach((entry) => {
         const [id, key, vars] = entry;

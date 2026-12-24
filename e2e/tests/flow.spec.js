@@ -93,22 +93,38 @@ test.describe('No Label No Deal flow', () => {
     const mepTop = await page.locator('#mep-selection').evaluate((el) => el.getBoundingClientRect().top);
     expect(mepTop).toBeGreaterThanOrEqual(40);
     expect(mepTop).toBeLessThan(160);
-    const mepHeading = page.getByRole('heading', { name: /EU-Abgeordnete kontaktieren|Contact EU/i });
+    const mepHeading = page.getByRole('heading', { name: /Wähle einen Abgeordneten|Choose an MEP/i });
     await expect(mepHeading).toBeVisible();
     await expect(page.locator('#flowProgressContacts')).toBeVisible();
+    await expect(page.locator('#btnShareWhatsAppContacts')).toBeHidden();
+    await expect(page.locator('#copyEmailsBtn')).toBeHidden();
     const mepBox = await mepHeading.boundingBox();
     expect(mepBox.y).toBeGreaterThanOrEqual(0);
     expect(mepBox.y).toBeLessThan(450);
 
+    const firstFace = page.locator('#mandatareList .mandatar-photo').first();
+    await expect(firstFace).toBeVisible({ timeout: 15000 });
+    const faceBox = await firstFace.boundingBox();
+    expect(faceBox).not.toBeNull();
+    expect(faceBox.y).toBeLessThan(780);
+
     await page.locator('#searchInput').fill('Adamowicz');
     await page.waitForTimeout(400);
-    const writeBtn = page.locator('.btn-card-message').first();
-    await expect(writeBtn).toBeVisible({ timeout: 15000 });
-    await writeBtn.click();
+    const card = page.locator('#mandatareList .mandatar-card').first();
+    await expect(card).toBeVisible({ timeout: 15000 });
+    await card.click();
 
     const editor = page.locator('#message-editor');
     await expect(editor).toBeVisible();
     await expect(page.locator('#composeName')).toContainText(/Adamowicz/i);
+    await expect(page.locator('#chooseTemplateHeading')).toBeVisible();
+    await expect(page.locator('#composeBody')).toHaveValue('');
+
+    const template = page.locator('#composeTemplateList .compose-template').nth(1);
+    await expect(template).toBeVisible();
+    const templateText = await template.locator('.compose-template-text').innerText();
+    await template.click();
+    await expect(page.locator('#composeBody')).toHaveValue(templateText);
 
     await page.locator('#composeBody').fill('Testnachricht Herkunftskennzeichnung');
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);

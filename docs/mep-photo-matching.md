@@ -1,7 +1,8 @@
 # MEP Photo / EP-ID Matching
 
-- Total MEPs in CSV: 719
-- Matched with official EP ID: 719
+- Total MEPs in CSV: 717
+- Matched with official EP ID: 717
+- List checked against `https://www.europarl.europa.eu/meps/en/full-list/xml` on 24 Dec 2026.
 - Unmatched (placeholder): 0
 - Photo URL pattern: `https://www.europarl.europa.eu/mepphoto/{id}.jpg`
 - API source: `https://data.europarl.europa.eu/api/v2/meps`

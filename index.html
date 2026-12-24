@@ -8,7 +8,7 @@
     <meta http-equiv="Expires" content="0">
     <link rel="canonical" href="https://www.no-label-no-deal.eu/">
     <title>no label no deal</title>
-    <link rel="stylesheet" href="styles.css?v=20260728e">
+    <link rel="stylesheet" href="styles.css?v=20261224b">
 </head>
 <body class="theme-friendly post-demo-phase">
     <a href="/" id="homeFab" class="home-fab notranslate" aria-label="Home">Home</a>
@@ -192,7 +192,7 @@
     <!-- Sprache & Land Auswahl -->
     <section class="selection-section notranslate" id="step-language-country" tabindex="-1">
         <div class="container">
-            <p class="flow-progress" id="flowProgressLang" aria-live="polite">Schritt 1 von 3</p>
+            <p class="flow-progress" id="flowProgressLang" aria-live="polite">Schritt 1 von 4</p>
             <h2 id="stepLanguageCountryHeading">Bitte wähle Sprache und Land</h2>
             <div class="selection-grid">
                 <div class="selection-group">
@@ -267,7 +267,7 @@
     <!-- Rollenabfrage -->
     <section class="role-section notranslate" id="step-role" style="display: none;" tabindex="-1">
         <div class="container">
-            <p class="flow-progress" id="flowProgressRole" aria-live="polite">Schritt 2 von 3</p>
+            <p class="flow-progress" id="flowProgressRole" aria-live="polite">Schritt 2 von 4</p>
             <h2 id="stepRoleHeading">In welcher Rolle sprichst du?</h2>
             <div class="role-buttons">
                 <button class="btn-role" data-role="farmer">Landwirt / Produzent</button>
@@ -280,13 +280,64 @@
     <!-- Kontaktseite -->
     <section class="contacts-section notranslate" id="mep-selection" style="display: none;" tabindex="-1">
         <div class="contacts-container">
-            <p class="flow-progress" id="flowProgressContacts" aria-live="polite">Schritt 3 von 3</p>
+            <p class="flow-progress" id="flowProgressContacts" aria-live="polite">Schritt 3 von 4</p>
             <div class="contacts-header">
-                <h2 id="mepSelectionHeading">EU-Abgeordnete kontaktieren</h2>
+                <h2 id="mepSelectionHeading">Wähle einen Abgeordneten</h2>
+                <p class="choose-mep-hint" id="chooseMepHint">Tippe auf ein Gesicht. Danach kannst du eine Textvorlage wählen.</p>
+            </div>
+
+            <div class="compose-panel" id="message-editor" hidden tabindex="-1">
+                <p class="flow-progress" id="flowProgressCompose" aria-live="polite">Schritt 4 von 4</p>
+                <div class="compose-selected" id="composeSelected">
+                    <img src="assets/mep-placeholder.svg" alt="" class="compose-photo" id="composePhoto" width="72" height="72">
+                    <div>
+                        <p class="compose-name" id="composeName"></p>
+                        <p class="compose-meta" id="composeMeta"></p>
+                    </div>
+                </div>
+                <h3 id="chooseTemplateHeading">Wähle eine Textvorlage</h3>
+                <p class="hint-text" id="chooseTemplateHint">Tippe auf einen Vorschlag. Den Text kannst du danach noch ändern.</p>
+                <div class="compose-template-list" id="composeTemplateList"></div>
+                <label for="composeSubject" id="composeSubjectLabel">Betreff</label>
+                <input type="text" id="composeSubject" class="compose-subject" value="NO LABEL NO DEAL">
+                <label for="composeBody" id="composeBodyLabel">Textvorschlag</label>
+                <textarea id="composeBody" class="compose-body" rows="8" placeholder="Wähle oben eine Textvorlage."></textarea>
+                <p class="compose-hint" id="composeHint">Die Nachricht wird nicht über No Label – No Deal versendet. Sie wird in deinem eigenen E-Mail-Programm geöffnet.</p>
+                <div class="compose-actions">
+                    <button type="button" class="btn-friendly-primary" id="composeOpenMail">In meinem E-Mail-Programm öffnen</button>
+                    <button type="button" class="btn-friendly-secondary" id="composeCopyText">Text kopieren</button>
+                    <button type="button" class="btn-friendly-secondary" id="composeCopyEmail">E-Mail-Adresse kopieren</button>
+                </div>
+            </div>
+
+            <div class="mep-picker-toolbar">
+                <label class="visually-hidden" for="searchInput">Name suchen</label>
+                <input type="text" id="searchInput" placeholder="Name suchen" class="search-input">
                 <button id="toggleAllBtn" class="btn-toggle-country">Alle EU-Mandatare anzeigen</button>
             </div>
 
-            <div class="contacts-fixed-actions">
+            <div id="mandatareList" class="mandatare-list mandatare-grid"></div>
+
+            <details class="filters-accordion" id="filtersAccordion">
+                <summary id="filtersSummary">Filter &amp; Suche</summary>
+                <div class="filters">
+                    <label class="visually-hidden" for="countryFilter">Land</label>
+                    <select id="countryFilter" class="filter-select">
+                        <option value="">Alle Länder</option>
+                    </select>
+                    <label class="visually-hidden" for="fractionFilter">Fraktion</label>
+                    <select id="fractionFilter" class="filter-select">
+                        <option value="">Alle Fraktionen</option>
+                    </select>
+                    <label class="visually-hidden" for="sortSelect">Sortierung</label>
+                    <select id="sortSelect" class="filter-select">
+                        <option value="name">Nach Name sortieren</option>
+                        <option value="country">Nach Land sortieren</option>
+                    </select>
+                </div>
+            </details>
+
+            <div class="contacts-fixed-actions" hidden>
                 <div class="contacts-share-print-row">
                     <span class="contacts-share-title" id="contactsShareTitle"></span>
                     <div class="contacts-share-buttons">
@@ -306,28 +357,7 @@
                 </div>
             </div>
 
-            <details class="filters-accordion" id="filtersAccordion">
-                <summary id="filtersSummary">Filter &amp; Suche</summary>
-                <div class="filters">
-                    <label class="visually-hidden" for="searchInput">Name suchen</label>
-                    <input type="text" id="searchInput" placeholder="Name suchen" class="search-input">
-                    <label class="visually-hidden" for="countryFilter">Land</label>
-                    <select id="countryFilter" class="filter-select">
-                        <option value="">Alle Länder</option>
-                    </select>
-                    <label class="visually-hidden" for="fractionFilter">Fraktion</label>
-                    <select id="fractionFilter" class="filter-select">
-                        <option value="">Alle Fraktionen</option>
-                    </select>
-                    <label class="visually-hidden" for="sortSelect">Sortierung</label>
-                    <select id="sortSelect" class="filter-select">
-                        <option value="name">Nach Name sortieren</option>
-                        <option value="country">Nach Land sortieren</option>
-                    </select>
-                </div>
-            </details>
-
-            <div class="action-bar">
+            <div class="action-bar" hidden>
                 <div class="action-bar-top">
                     <div class="email-warning-box" id="emailWarningBox">
                         <p class="email-warning-text" id="emailWarningText">Bitte kontaktiere die Abgeordneten einzeln. Nachrichten mit vielen Empfängern werden häufiger als Spam eingestuft.</p>
@@ -345,30 +375,7 @@
 
             <div id="copyFeedback" class="copy-feedback" style="display: none;">E-Mail-Adressen kopiert</div>
 
-            <!-- Compose Panel -->
-            <div class="compose-panel" id="message-editor" hidden tabindex="-1">
-                <div class="compose-selected" id="composeSelected">
-                    <img src="assets/mep-placeholder.svg" alt="" class="compose-photo" id="composePhoto" width="72" height="72">
-                    <div>
-                        <p class="compose-name" id="composeName"></p>
-                        <p class="compose-meta" id="composeMeta"></p>
-                    </div>
-                </div>
-                <label for="composeSubject" id="composeSubjectLabel">Betreff</label>
-                <input type="text" id="composeSubject" class="compose-subject" value="NO LABEL NO DEAL">
-                <label for="composeBody" id="composeBodyLabel">Textvorschlag</label>
-                <textarea id="composeBody" class="compose-body" rows="8"></textarea>
-                <p class="compose-hint" id="composeHint">Die Nachricht wird nicht über No Label – No Deal versendet. Sie wird in deinem eigenen E-Mail-Programm geöffnet.</p>
-                <div class="compose-actions">
-                    <button type="button" class="btn-friendly-primary" id="composeOpenMail">In meinem E-Mail-Programm öffnen</button>
-                    <button type="button" class="btn-friendly-secondary" id="composeCopyText">Text kopieren</button>
-                    <button type="button" class="btn-friendly-secondary" id="composeCopyEmail">E-Mail-Adresse kopieren</button>
-                </div>
-            </div>
-
-            <div id="mandatareList" class="mandatare-list mandatare-grid"></div>
-
-            <div class="text-suggestions-section">
+            <div class="text-suggestions-section" hidden>
                 <div class="text-suggestions-hint-small">
                     <p>💡 <strong>Hinweis:</strong> Unten findest du Textvorschläge zum Kopieren für deine E-Mail.</p>
                 </div>
@@ -504,9 +511,9 @@
     <!-- Toast Notification -->
     <div id="toastNotification" class="toast-notification" style="display: none;"></div>
 
-    <script src="translations.js?v=20260728e"></script>
-    <script src="script.js?v=20260728e"></script>
-    <script src="victory-overlay.js?v=20260728e"></script>
+    <script src="translations.js?v=20261224b"></script>
+    <script src="script.js?v=20261224b"></script>
+    <script src="victory-overlay.js?v=20261224b"></script>
 </body>
 </html>
 

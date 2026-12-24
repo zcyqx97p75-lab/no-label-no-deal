@@ -33,6 +33,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Wähle einen Abgeordneten",
+            "chooseMepHint": "Tippe auf ein Gesicht. Danach kannst du eine Textvorlage wählen.",
+            "chooseMepAction": "Auswählen",
+            "chooseTemplateHeading": "Wähle eine Textvorlage",
+            "chooseTemplateHint": "Tippe auf einen Vorschlag. Den Text kannst du danach noch ändern.",
+            "chooseTemplatePlaceholder": "Wähle oben eine Textvorlage.",
+            "templateLabel": "Vorlage {n}",
+            "selectTemplate": "Bitte wähle eine Textvorlage.",
             "heroBottomText": "Auf dieser Seite können Bürgerinnen und Bürger ihre EU-Abgeordneten direkt kontaktieren und eine verpflichtende Herkunftskennzeichnung für verarbeitete Lebensmittel in der EU fordern. Die Aktion ist Teil der Initiative „No Label No Deal“.",
             "heroSubline": "für Mercosur und alle folgenden Abkommen",
             "introLobbyTitle": "So funktioniert deine Lobbyarbeit",
@@ -255,6 +263,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Choose an MEP",
+            "chooseMepHint": "Tap a face. Then you can choose a text template.",
+            "chooseMepAction": "Select",
+            "chooseTemplateHeading": "Choose a text template",
+            "chooseTemplateHint": "Tap a suggestion. You can edit the text afterwards.",
+            "chooseTemplatePlaceholder": "Choose a text template above.",
+            "templateLabel": "Template {n}",
+            "selectTemplate": "Please choose a text template.",
             "heroBottomText": "On this page, citizens can directly contact their Members of the European Parliament and call for mandatory origin labelling for processed foods in the EU. The action is part of the “No Label No Deal” initiative.",
             "heroSubline": "for Mercosur and all agreements to follow",
             "introLobbyTitle": "How to lobby with this site",
@@ -477,6 +493,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Choisissez un député",
+            "chooseMepHint": "Touchez un visage. Ensuite, vous pourrez choisir un modèle de texte.",
+            "chooseMepAction": "Choisir",
+            "chooseTemplateHeading": "Choisissez un modèle de texte",
+            "chooseTemplateHint": "Touchez une suggestion. Vous pourrez encore modifier le texte ensuite.",
+            "chooseTemplatePlaceholder": "Choisissez un modèle de texte ci-dessus.",
+            "templateLabel": "Modèle {n}",
+            "selectTemplate": "Veuillez choisir un modèle de texte.",
             "heroBottomText": "Sur cette page, les citoyennes et citoyens peuvent contacter directement leurs députés européens et demander un étiquetage obligatoire de l’origine pour les denrées alimentaires transformées dans l’UE. Cette action fait partie de l’initiative « No Label No Deal ».",
             "heroSubline": "pour Mercosur et tous les accords à venir",
             "introLobbyTitle": "Comment faire du lobbying ici",
@@ -601,6 +625,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Elige a un eurodiputado",
+            "chooseMepHint": "Toca una cara. Después podrás elegir una plantilla de texto.",
+            "chooseMepAction": "Elegir",
+            "chooseTemplateHeading": "Elige una plantilla de texto",
+            "chooseTemplateHint": "Toca una sugerencia. Después puedes modificar el texto.",
+            "chooseTemplatePlaceholder": "Elige arriba una plantilla de texto.",
+            "templateLabel": "Plantilla {n}",
+            "selectTemplate": "Elige una plantilla de texto.",
             "heroBottomText": "En esta página, la ciudadanía puede ponerse en contacto directamente con sus eurodiputados y exigir un etiquetado obligatorio del origen para los alimentos procesados en la UE. La acción forma parte de la iniciativa “No Label No Deal”.",
             "heroSubline": "para Mercosur y todos los acuerdos que sigan",
             "introLobbyTitle": "Cómo hacer lobby con esta web",
@@ -725,6 +757,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Scegli un deputato",
+            "chooseMepHint": "Tocca un volto. Poi potrai scegliere un modello di testo.",
+            "chooseMepAction": "Scegli",
+            "chooseTemplateHeading": "Scegli un modello di testo",
+            "chooseTemplateHint": "Tocca un suggerimento. Puoi ancora modificare il testo dopo.",
+            "chooseTemplatePlaceholder": "Scegli sopra un modello di testo.",
+            "templateLabel": "Modello {n}",
+            "selectTemplate": "Scegli un modello di testo.",
             "heroBottomText": "In questa pagina i cittadini possono contattare direttamente i loro deputati al Parlamento europeo e chiedere un’etichettatura obbligatoria dell’origine per gli alimenti trasformati nell’UE. L’azione fa parte dell’iniziativa “No Label No Deal”.",
             "heroSubline": "per Mercosur e tutti gli accordi successivi",
             "introLobbyTitle": "Come fare lobbying con questo sito",
@@ -849,6 +889,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Wybierz posła",
+            "chooseMepHint": "Dotknij twarzy. Potem możesz wybrać szablon tekstu.",
+            "chooseMepAction": "Wybierz",
+            "chooseTemplateHeading": "Wybierz szablon tekstu",
+            "chooseTemplateHint": "Dotknij propozycji. Tekst możesz potem jeszcze zmienić.",
+            "chooseTemplatePlaceholder": "Wybierz powyżej szablon tekstu.",
+            "templateLabel": "Szablon {n}",
+            "selectTemplate": "Wybierz szablon tekstu.",
             "heroBottomText": "Na tej stronie obywatele mogą bezpośrednio skontaktować się ze swoimi posłami do Parlamentu Europejskiego i domagać się obowiązkowego oznaczania pochodzenia przetworzonej żywności w UE. Akcja jest częścią inicjatywy „No Label No Deal“.",
             "heroSubline": "dla Mercosur oraz wszystkich kolejnych umów",
             "introLobbyTitle": "Jak prowadzić lobbing na tej stronie",
@@ -973,6 +1021,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Kies een Europarlementariër",
+            "chooseMepHint": "Tik op een gezicht. Daarna kun je een tekstvoorstel kiezen.",
+            "chooseMepAction": "Kiezen",
+            "chooseTemplateHeading": "Kies een tekstvoorstel",
+            "chooseTemplateHint": "Tik op een voorstel. Je kunt de tekst daarna nog aanpassen.",
+            "chooseTemplatePlaceholder": "Kies hierboven een tekstvoorstel.",
+            "templateLabel": "Voorstel {n}",
+            "selectTemplate": "Kies een tekstvoorstel.",
             "heroBottomText": "Op deze pagina kunnen burgers rechtstreeks contact opnemen met hun Europarlementariërs en een verplichte oorsprongsetikettering voor bewerkte levensmiddelen in de EU eisen. De actie maakt deel uit van het initiatief “No Label No Deal”.",
             "heroSubline": "voor Mercosur en alle daaropvolgende overeenkomsten",
             "introLobbyTitle": "Zo lobby je via deze site",
@@ -1097,6 +1153,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Escolha um deputado",
+            "chooseMepHint": "Toque num rosto. Depois pode escolher um modelo de texto.",
+            "chooseMepAction": "Escolher",
+            "chooseTemplateHeading": "Escolha um modelo de texto",
+            "chooseTemplateHint": "Toque numa sugestão. Depois ainda pode alterar o texto.",
+            "chooseTemplatePlaceholder": "Escolha acima um modelo de texto.",
+            "templateLabel": "Modelo {n}",
+            "selectTemplate": "Escolha um modelo de texto.",
             "heroBottomText": "Nesta página, os cidadãos podem contactar diretamente os seus deputados ao Parlamento Europeu e exigir a rotulagem obrigatória da origem dos alimentos transformados na UE. A ação faz parte da iniciativa “No Label No Deal”.",
             "heroSubline": "para o Mercosul e todos os acordos que se sigam",
             "introLobbyTitle": "Como fazer lobbying neste site",
@@ -1221,6 +1285,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Vyberte poslance",
+            "chooseMepHint": "Klepněte na tvář. Poté si můžete vybrat textovou šablonu.",
+            "chooseMepAction": "Vybrat",
+            "chooseTemplateHeading": "Vyberte textovou šablonu",
+            "chooseTemplateHint": "Klepněte na návrh. Text můžete poté ještě upravit.",
+            "chooseTemplatePlaceholder": "Vyberte výše textovou šablonu.",
+            "templateLabel": "Šablona {n}",
+            "selectTemplate": "Vyberte textovou šablonu.",
             "heroBottomText": "Na této stránce mohou občané přímo kontaktovat své poslance Evropského parlamentu a požadovat povinné označování původu zpracovaných potravin v EU. Akce je součástí iniciativy „No Label No Deal“.",
             "heroSubline": "pro Mercosur a všechny následující dohody",
             "introLobbyTitle": "Jak na lobbying prostřednictvím těchto stránek",
@@ -1345,6 +1417,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Válasszon képviselőt",
+            "chooseMepHint": "Érintsen meg egy arcot. Ezután kiválaszthat egy szövegmintát.",
+            "chooseMepAction": "Kiválasztás",
+            "chooseTemplateHeading": "Válasszon szövegmintát",
+            "chooseTemplateHint": "Érintsen meg egy javaslatot. A szöveget később még módosíthatja.",
+            "chooseTemplatePlaceholder": "Válasszon fent egy szövegmintát.",
+            "templateLabel": "Minta {n}",
+            "selectTemplate": "Válasszon szövegmintát.",
             "heroBottomText": "Ezen az oldalon az állampolgárok közvetlenül kapcsolatba léphetnek európai parlamenti képviselőikkel, és kötelező származásjelölést követelhetnek az EU-ban feldolgozott élelmiszerek esetében. Az akció a „No Label No Deal” kezdeményezés része.",
             "heroSubline": "a Mercosur és az azt követő valamennyi megállapodás esetében",
             "introLobbyTitle": "Így lobbizhatsz ezen az oldalon",
@@ -1469,6 +1549,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Vyberte poslanca",
+            "chooseMepHint": "Ťuknite na tvár. Potom si môžete vybrať textovú šablónu.",
+            "chooseMepAction": "Vybrať",
+            "chooseTemplateHeading": "Vyberte textovú šablónu",
+            "chooseTemplateHint": "Ťuknite na návrh. Text môžete potom ešte upraviť.",
+            "chooseTemplatePlaceholder": "Vyberte vyššie textovú šablónu.",
+            "templateLabel": "Šablóna {n}",
+            "selectTemplate": "Vyberte textovú šablónu.",
             "heroBottomText": "Na tejto stránke môžu občania priamo kontaktovať svojich poslancov Európskeho parlamentu a požadovať povinné označovanie pôvodu spracovaných potravin v EÚ. Táto akcia je súčasťou iniciatívy „No Label No Deal“.",
             "heroSubline": "pre Mercosur a všetky nasledujúce dohody",
             "introLobbyTitle": "Ako lobovať cez túto stránku",
@@ -1611,6 +1699,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Izberite poslanca",
+            "chooseMepHint": "Tapnite obraz. Nato lahko izberete besedilno predlogo.",
+            "chooseMepAction": "Izberi",
+            "chooseTemplateHeading": "Izberite besedilno predlogo",
+            "chooseTemplateHint": "Tapnite predlog. Besedilo lahko potem še spremenite.",
+            "chooseTemplatePlaceholder": "Zgoraj izberite besedilno predlogo.",
+            "templateLabel": "Predloga {n}",
+            "selectTemplate": "Izberite besedilno predlogo.",
             "heroBottomText": "Na tej strani lahko državljani neposredno stopijo v stik s svojimi poslanci Evropskega parlamenta in zahtevajo obvezno označevanje porekla za predelana živila v EU. Akcija je del pobude »No Label No Deal«.",
             "heroSubline": "za Mercosur in vse nadaljnje sporazume",
             "introLobbyTitle": "Kako lobirati na tej strani",
@@ -1771,6 +1867,14 @@ const translations = {
             "Označavanje podrijetla kod prerađene hrane nije dodatni zahtjev, već temeljni uvjet poštenog tržišnog natjecanja. Stoga vas molim da kontaktirate Europsku komisiju o pitanju označavanja podrijetla kod prerađene hrane i da se aktivno zauzmete za obvezno označavanje podrijetla kod prerađene hrane."
         ],
         "ui": {
+            "chooseMepHeading": "Odaberite zastupnika",
+            "chooseMepHint": "Dodirnite lice. Zatim možete odabrati predložak teksta.",
+            "chooseMepAction": "Odaberi",
+            "chooseTemplateHeading": "Odaberite predložak teksta",
+            "chooseTemplateHint": "Dodirnite prijedlog. Tekst kasnije još možete izmijeniti.",
+            "chooseTemplatePlaceholder": "Gore odaberite predložak teksta.",
+            "templateLabel": "Predložak {n}",
+            "selectTemplate": "Odaberite predložak teksta.",
             "heroBottomText": "Na ovoj stranici građani mogu izravno kontaktirati svoje zastupnike u Europskom parlamentu i zahtijevati obvezno označavanje podrijetla prerađene hrane u EU-u. Ova akcija dio je inicijative „No Label No Deal“.",
             "heroSubline": "za Mercosur i sve sljedeće sporazume",
             "introLobbyTitle": "Kako lobirati putem ove stranice",
@@ -1840,6 +1944,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Alegeți un deputat",
+            "chooseMepHint": "Atingeți un chip. Apoi puteți alege un model de text.",
+            "chooseMepAction": "Alege",
+            "chooseTemplateHeading": "Alegeți un model de text",
+            "chooseTemplateHint": "Atingeți o sugestie. Puteți modifica textul după aceea.",
+            "chooseTemplatePlaceholder": "Alegeți mai sus un model de text.",
+            "templateLabel": "Model {n}",
+            "selectTemplate": "Alegeți un model de text.",
             "heroBottomText": "Pe această pagină, cetățenii pot contacta direct deputații lor din Parlamentul European și pot solicita etichetarea obligatorie a originii pentru alimentele procesate în UE. Acțiunea face parte din inițiativa „No Label No Deal”.",
             "heroSubline": "pentru Mercosur și toate acordurile care vor urma",
             "introLobbyTitle": "Cum să faci lobby cu acest site",
@@ -1983,6 +2095,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Изберете депутат",
+            "chooseMepHint": "Докоснете лице. След това можете да изберете текстов шаблон.",
+            "chooseMepAction": "Избери",
+            "chooseTemplateHeading": "Изберете текстов шаблон",
+            "chooseTemplateHint": "Докоснете предложение. След това можете да промените текста.",
+            "chooseTemplatePlaceholder": "Изберете текстов шаблон по-горе.",
+            "templateLabel": "Шаблон {n}",
+            "selectTemplate": "Моля, изберете текстов шаблон.",
             "heroBottomText": "На тази страница гражданите могат директно да се свържат със своите членове на Европейския парламент и да поискат задължително обозначаване на произхода на преработените храни в ЕС. Кампанията е част от инициативата „No Label No Deal“.",
             "heroSubline": "за Меркосур и всички последващи споразумения",
             "introLobbyTitle": "Как да лобирате чрез този сайт",
@@ -2125,6 +2245,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Vælg en MEP",
+            "chooseMepHint": "Tryk på et ansigt. Derefter kan du vælge en tekstskabelon.",
+            "chooseMepAction": "Vælg",
+            "chooseTemplateHeading": "Vælg en tekstskabelon",
+            "chooseTemplateHint": "Tryk på et forslag. Du kan stadig ændre teksten bagefter.",
+            "chooseTemplatePlaceholder": "Vælg en tekstskabelon ovenfor.",
+            "templateLabel": "Skabelon {n}",
+            "selectTemplate": "Vælg en tekstskabelon.",
             "heroBottomText": "På denne side kan borgere kontakte deres medlemmer af Europa-Parlamentet direkte og kræve obligatorisk oprindelsesmærkning af forarbejdede fødevarer i EU. Aktionen er en del af initiativet “No Label No Deal”.",
             "heroSubline": "for Mercosur og alle efterfølgende aftaler",
             "introLobbyTitle": "Sådan lobbyer du via siden",
@@ -2267,6 +2395,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Välj en ledamot",
+            "chooseMepHint": "Tryck på ett ansikte. Sedan kan du välja en textmall.",
+            "chooseMepAction": "Välj",
+            "chooseTemplateHeading": "Välj en textmall",
+            "chooseTemplateHint": "Tryck på ett förslag. Du kan ändra texten efteråt.",
+            "chooseTemplatePlaceholder": "Välj en textmall ovan.",
+            "templateLabel": "Mall {n}",
+            "selectTemplate": "Välj en textmall.",
             "heroBottomText": "På denna sida kan medborgare kontakta sina ledamöter av Europaparlamentet direkt och kräva obligatorisk ursprungsmärkning för bearbetade livsmedel i EU. Aktionen är en del af initiativet “No Label No Deal”.",
             "heroSubline": "för Mercosur och alla efterföljande avtal",
             "introLobbyTitle": "Så lobbyar du via sidan",
@@ -2409,6 +2545,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Valitse edustaja",
+            "chooseMepHint": "Napauta kasvoja. Sen jälkeen voit valita tekstipohjan.",
+            "chooseMepAction": "Valitse",
+            "chooseTemplateHeading": "Valitse tekstipohja",
+            "chooseTemplateHint": "Napauta ehdotusta. Voit muokata tekstiä vielä sen jälkeen.",
+            "chooseTemplatePlaceholder": "Valitse tekstipohja yllä.",
+            "templateLabel": "Pohja {n}",
+            "selectTemplate": "Valitse tekstipohja.",
             "heroBottomText": "Tällä sivulla kansalaiset voivat ottaa suoraan yhteyttä Euroopan parlamentin jäseniin ja vaatia pakollista alkuperämerkintää EU:ssa jalostetuille elintarvikkeille. Kampanja on osa ”No Label No Deal” -aloitetta.",
             "heroSubline": "Mercosuria ja kaikkia tulevia sopimuksia varten",
             "introLobbyTitle": "Näin lobbaat tällä sivustolla",
@@ -2551,6 +2695,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Pasirinkite narį",
+            "chooseMepHint": "Palieskite veidą. Tada galėsite pasirinkti teksto šabloną.",
+            "chooseMepAction": "Pasirinkti",
+            "chooseTemplateHeading": "Pasirinkite teksto šabloną",
+            "chooseTemplateHint": "Palieskite pasiūlymą. Tekstą vėliau dar galėsite pakeisti.",
+            "chooseTemplatePlaceholder": "Viršuje pasirinkite teksto šabloną.",
+            "templateLabel": "Šablonas {n}",
+            "selectTemplate": "Pasirinkite teksto šabloną.",
             "heroBottomText": "Šiame puslapyje piliečiai gali tiesiogiai susisiekti su savo Europos Parlamento nariais ir reikalauti privalomo perdirbtų maisto produktų kilmės ženklinimo ES. Ši akcija yra iniciatyvos „No Label No Deal“ dalis.",
             "heroSubline": "Mercosur ir visiems vėlesniems susitarimams",
             "introLobbyTitle": "Kaip lobijuoti per šį puslapį",
@@ -2661,6 +2813,14 @@ const translations = {
     },
     "lv": {
         "ui": {
+            "chooseMepHeading": "Izvēlieties deputātu",
+            "chooseMepHint": "Pieskarieties sejai. Pēc tam varēsiet izvēlēties teksta veidni.",
+            "chooseMepAction": "Izvēlēties",
+            "chooseTemplateHeading": "Izvēlieties teksta veidni",
+            "chooseTemplateHint": "Pieskarieties ieteikumam. Tekstu pēc tam vēl varēsiet mainīt.",
+            "chooseTemplatePlaceholder": "Augšā izvēlieties teksta veidni.",
+            "templateLabel": "Veidne {n}",
+            "selectTemplate": "Izvēlieties teksta veidni.",
             "heroBottomText": "Šajā lapā iedzīvotāji var tieši sazināties ar saviem Eiropas Parlamenta deputātiem un pieprasīt obligātu izcelsmes marķējumu pārstrādātiem pārtikas produktiem ES. Šī akcija ir daļa no iniciatīvas “No Label No Deal”.",
             "heroSubline": "Mercosur un visiem turpmākajiem nolīgumiem",
             "introLobbyTitle": "Kā lobēt, izmantojot šo vietni",
@@ -2774,6 +2934,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Vali saadik",
+            "chooseMepHint": "Puuduta nägu. Seejärel saad valida tekstimalli.",
+            "chooseMepAction": "Vali",
+            "chooseTemplateHeading": "Vali tekstimall",
+            "chooseTemplateHint": "Puuduta ettepanekut. Teksti saad pärast veel muuta.",
+            "chooseTemplatePlaceholder": "Vali ülalt tekstimall.",
+            "templateLabel": "Mall {n}",
+            "selectTemplate": "Vali tekstimall.",
             "heroBottomText": "Sellel lehel saavad kodanikud võtta otse ühendust oma Euroopa Parlamendi liikmetega ja nõuda ELis töödeldud toiduainete kohustuslikku päritolumärgistust. Algatus on osa kampaaniast „No Label No Deal“.",
             "heroSubline": "Mercosuri ja kõigi järgnevate lepingute jaoks",
             "introLobbyTitle": "Kuidas selle saidi kaudu lobitööd teha",
@@ -2916,6 +3084,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Agħżel Membru",
+            "chooseMepHint": "Agħfas wiċċ. Imbagħad tista' tagħżel mudell ta' test.",
+            "chooseMepAction": "Agħżel",
+            "chooseTemplateHeading": "Agħżel mudell ta' test",
+            "chooseTemplateHint": "Agħfas suġġeriment. Tista' tibdel it-test wara.",
+            "chooseTemplatePlaceholder": "Agħżel mudell ta' test hawn fuq.",
+            "templateLabel": "Mudell {n}",
+            "selectTemplate": "Jekk jogħġbok agħżel mudell ta' test.",
             "heroBottomText": "F’din il-paġna, iċ-ċittadini jistgħu jikkuntattjaw direttament lill-Membri tal-Parlament Ewropew tagħhom u jitolbu tikkettar obbligatorju tal-oriġini għall-ikel ipproċessat fl-UE. L-azzjoni hija parti mill-inizjattiva “No Label No Deal”.",
             "heroSubline": "għall-Mercosur u għall-ftehimiet kollha li ġejjin",
             "introLobbyTitle": "Kif tagħmel lobbying permezz ta’ dan is-sit",
@@ -3058,6 +3234,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Επιλέξτε ευρωβουλευτή",
+            "chooseMepHint": "Πατήστε ένα πρόσωπο. Μετά μπορείτε να επιλέξετε πρότυπο κειμένου.",
+            "chooseMepAction": "Επιλογή",
+            "chooseTemplateHeading": "Επιλέξτε πρότυπο κειμένου",
+            "chooseTemplateHint": "Πατήστε μια πρόταση. Μπορείτε μετά να αλλάξετε το κείμενο.",
+            "chooseTemplatePlaceholder": "Επιλέξτε παραπάνω ένα πρότυπο κειμένου.",
+            "templateLabel": "Πρότυπο {n}",
+            "selectTemplate": "Επιλέξτε πρότυπο κειμένου.",
             "heroBottomText": "Σε αυτή τη σελίδα οι πολίτες μπορούν να επικοινωνήσουν απευθείας με τους ευρωβουλευτές τους και να ζητήσουν υποχρεωτική επισήμανση της προέλευσης για τα επεξεργασμένα τρόφιμα στην ΕΕ. Η δράση αποτελεί μέρος της πρωτοβουλίας «No Label No Deal».",
             "heroSubline": "για τη Mercosur και όλες τις επόμενες συμφωνίες",
             "introLobbyTitle": "Πώς να κάνετε lobbying μέσω αυτής της ιστοσελίδας",
@@ -3200,6 +3384,14 @@ const translations = {
             }
         ],
         "ui": {
+            "chooseMepHeading": "Roghnaigh Feisire",
+            "chooseMepHint": "Tapáil aghaidh. Ansin is féidir leat teimpléad téacs a roghnú.",
+            "chooseMepAction": "Roghnaigh",
+            "chooseTemplateHeading": "Roghnaigh teimpléad téacs",
+            "chooseTemplateHint": "Tapáil moladh. Is féidir leat an téacs a athrú ina dhiaidh sin.",
+            "chooseTemplatePlaceholder": "Roghnaigh teimpléad téacs thuas.",
+            "templateLabel": "Teimpléad {n}",
+            "selectTemplate": "Roghnaigh teimpléad téacs.",
             "heroBottomText": "Ar an leathanach seo is féidir le saoránaigh teagmháil dhíreach a dhéanamh lena gcomhaltaí de Pharlaimint na hEorpa agus éileamh a dhéanamh ar lipéadú éigeantach tionscnaimh do bhianna próiseáilte san AE. Is cuid den tionscnamh “No Label No Deal” an gníomh seo.",
             "heroSubline": "do Mercosur agus gach comhaontú a leanfaidh",
             "introLobbyTitle": "Conas lobaithe a dhéanamh tríd an suíomh seo",
