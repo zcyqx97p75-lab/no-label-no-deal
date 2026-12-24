@@ -182,18 +182,9 @@ const translations = {
                     "Schluss mit „Mischung aus EU- und Nicht-EU-Ländern“"
                 ],
                 "honeyKey": "Transparenz ist politisch durchsetzbar",
-                "bioBadge": "BIO – DAS BESTEHENDE SYSTEM",
-                "bioTitle": "Bio zeigt: Herkunft ist längst möglich",
-                "bioIntro": "Jedes Bio-Produkt trägt seine Herkunft im Code. Ein Blick reicht.",
-                "bioHighlight": "AT-BIO-XXX = Österreich",
-                "bioBullets": [
-                    "Funktioniert seit Jahren",
-                    "Wird von Konsumenten verstanden"
-                ],
-                "bioKey": "Was bei Bio geht, muss auch für alle gelten",
                 "messageBadge": "DIE BOTSCHAFT",
                 "messageTitle": "Kleine Schritte – klare Richtung",
-                "messageBody": "Honig zeigt: Fortschritt ist möglich. Bio zeigt: Systeme funktionieren. Politik bewegt sich – aber langsam. Druck und Konsequenz bleiben notwendig.",
+                "messageBody": "Honig zeigt: Herkunftsangaben sind politisch durchsetzbar. Dasselbe Ziel gilt für verarbeitete Lebensmittel. Politik bewegt sich – aber langsam. Druck und Konsequenz bleiben notwendig.",
                 "messageKey": "Herkunftskennzeichnung kommt nicht von allein – sie wird erkämpft",
                 "sharedBadge": "GEMEINSAME VERANTWORTUNG",
                 "sharedTitle": "Nur gemeinsam geht es weiter",
@@ -412,18 +403,9 @@ const translations = {
                     "No more “blend of EU and non-EU countries”"
                 ],
                 "honeyKey": "Transparency can be achieved politically",
-                "bioBadge": "ORGANIC – THE SYSTEM WE HAVE",
-                "bioTitle": "Organic shows: origin has long been possible",
-                "bioIntro": "Every organic product carries its origin in the code. One look is enough.",
-                "bioHighlight": "AT-BIO-XXX = Austria",
-                "bioBullets": [
-                    "It has worked for years",
-                    "Consumers understand it"
-                ],
-                "bioKey": "What works for organic must apply to everyone",
                 "messageBadge": "THE MESSAGE",
                 "messageTitle": "Small steps – clear direction",
-                "messageBody": "Honey shows: progress is possible. Organic shows: systems work. Politics is moving – but slowly. Pressure and consequences remain necessary.",
+                "messageBody": "Honey shows that origin labelling can be achieved politically. The same goal applies to processed foods. Politics is moving – but slowly. Pressure and consequences remain necessary.",
                 "messageKey": "Origin labelling does not come by itself – it is won through struggle",
                 "sharedBadge": "SHARED RESPONSIBILITY",
                 "sharedTitle": "Only together can we go further",
