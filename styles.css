@@ -2244,6 +2244,10 @@ body {
     margin: 2rem 0;
 }
 
+.theme-friendly .story-rule {
+    border-top-color: #d9e2ec;
+}
+
 .story-block {
     padding: 1.25rem 0;
 }
@@ -3041,6 +3045,32 @@ body.theme-friendly .hero--legacy {
 .theme-friendly .story-key,
 .theme-friendly .story-intro {
     color: var(--text-main);
+}
+
+.theme-friendly .story-badge {
+    color: #1f6b3a;
+}
+
+.theme-friendly .story-highlight {
+    background: #e7f6ec;
+    color: #14532d;
+    border: 1px solid #b7dfc4;
+    border-radius: 12px;
+    font-weight: 750;
+}
+
+.theme-friendly .story-key {
+    border-left: none;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    color: var(--text-main);
+    padding: 1rem 1.15rem;
+}
+
+.theme-friendly .story-sections {
+    padding-bottom: 0.5rem;
 }
 
 .theme-friendly .email-warning-box {

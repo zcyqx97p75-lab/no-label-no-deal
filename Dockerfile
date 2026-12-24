@@ -10,4 +10,4 @@ ENV PORT=8080
 EXPOSE $PORT
 
 # Starte den HTTP-Server mit PORT aus Umgebungsvariable
-CMD python3 -m http.server $PORT
+CMD python3 server.py
