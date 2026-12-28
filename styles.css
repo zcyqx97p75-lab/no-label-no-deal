@@ -3086,6 +3086,14 @@ body.theme-friendly .hero--legacy {
     color: var(--text-main);
 }
 
+.compose-template-sent {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #243140;
+    padding-top: 0.35rem;
+    border-top: 1px solid #d5dee7;
+}
+
 .compose-actions {
     display: flex;
     flex-wrap: wrap;
