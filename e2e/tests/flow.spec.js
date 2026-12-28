@@ -122,9 +122,14 @@ test.describe('No Label No Deal flow', () => {
 
     const template = page.locator('#composeTemplateList .compose-template').nth(1);
     await expect(template).toBeVisible();
-    const templateText = await template.locator('.compose-template-text').innerText();
+    // UI ist Deutsch, Adamowicz kommt aus Polen: gesendet wird der polnische Text.
+    const previewText = await template.locator('.compose-template-text').innerText();
+    const sentText = await template.locator('.compose-template-sent').innerText();
+    expect(previewText).toMatch(/Kaufentscheidungen|regionale/i);
+    expect(sentText).toMatch(/[ąćęłńóśźż]/i);
+    expect(sentText).not.toBe(previewText);
     await template.click();
-    await expect(page.locator('#composeBody')).toHaveValue(templateText);
+    await expect(page.locator('#composeBody')).toHaveValue(sentText);
 
     await page.locator('#composeBody').fill('Testnachricht Herkunftskennzeichnung');
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);

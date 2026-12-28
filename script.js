@@ -207,6 +207,29 @@ const COUNTRY_FLAGS = {
 
 const MEP_PLACEHOLDER = 'assets/mep-placeholder.svg';
 let selectedComposeEmail = '';
+let selectedComposeCountry = '';
+
+// Sprache der Nachricht folgt dem Land des Abgeordneten, nicht der Seitensprache.
+const COUNTRY_MESSAGE_LANG = {
+    'Deutschland': 'de', 'Österreich': 'de', 'Belgien': 'nl', 'Bulgarien': 'bg', 'Dänemark': 'da',
+    'Estland': 'et', 'Finnland': 'fi', 'Frankreich': 'fr', 'Griechenland': 'el', 'Irland': 'en',
+    'Italien': 'it', 'Kroatien': 'hr', 'Lettland': 'lv', 'Litauen': 'lt', 'Luxemburg': 'fr',
+    'Malta': 'mt', 'Niederlande': 'nl', 'Polen': 'pl', 'Portugal': 'pt', 'Rumänien': 'ro',
+    'Schweden': 'sv', 'Slowakei': 'sk', 'Slowenien': 'sl', 'Spanien': 'es', 'Tschechien': 'cs',
+    'Ungarn': 'hu', 'Zypern': 'el'
+};
+
+function messageLanguageForCountry(country) {
+    return COUNTRY_MESSAGE_LANG[country] || 'en';
+}
+
+function languageDisplayName(langCode, uiLang) {
+    try {
+        return new Intl.DisplayNames([uiLang || 'de'], { type: 'language' }).of(langCode) || langCode;
+    } catch (err) {
+        return langCode;
+    }
+}
 let googleTranslateLoaded = false;
 let shareBarUnlocked = false;
 window.__shareBarNearBottom = false;
@@ -511,7 +534,7 @@ function updateUITexts(lang) {
         const templateHeading = document.getElementById('chooseTemplateHeading');
         if (templateHeading) templateHeading.textContent = getTranslation(lang, 'chooseTemplateHeading');
         const templateHint = document.getElementById('chooseTemplateHint');
-        if (templateHint) templateHint.textContent = getTranslation(lang, 'chooseTemplateHint');
+        if (templateHint) templateHint.textContent = composeTemplateHint(lang);
         const composeBody = document.getElementById('composeBody');
         if (composeBody) composeBody.placeholder = getTranslation(lang, 'chooseTemplatePlaceholder');
         
@@ -1392,13 +1415,18 @@ function openComposeForMandatar(m) {
     const panel = document.getElementById('message-editor');
     if (!panel || !m) return;
     const lang = selectedLanguage || detectBrowserLanguage();
-    selectedComposeEmail = (m.email || '').trim();
+    const nextEmail = (m.email || '').trim();
     const fullName = `${m.vorname} ${m.name}`.trim();
     const photo = document.getElementById('composePhoto');
     const nameEl = document.getElementById('composeName');
     const metaEl = document.getElementById('composeMeta');
     const bodyEl = document.getElementById('composeBody');
     const subjectEl = document.getElementById('composeSubject');
+    if (selectedComposeEmail && selectedComposeEmail !== nextEmail && bodyEl) {
+        bodyEl.value = '';
+    }
+    selectedComposeEmail = nextEmail;
+    selectedComposeCountry = m.land || '';
 
     if (photo) {
         photo.src = m.photoUrl || MEP_PLACEHOLDER;
@@ -1432,30 +1460,53 @@ function openComposeForMandatar(m) {
     }
 }
 
+function composeTemplateHint(uiLang) {
+    const messageLang = messageLanguageForCountry(selectedComposeCountry);
+    if (!selectedComposeCountry || messageLang === uiLang) {
+        return getTranslation(uiLang, 'chooseTemplateHint');
+    }
+    return getTranslation(uiLang, 'templateLanguageHint', {
+        language: languageDisplayName(messageLang, uiLang)
+    });
+}
+
 function renderComposeTemplates() {
     const list = document.getElementById('composeTemplateList');
     if (!list) return;
-    const lang = selectedLanguage || detectBrowserLanguage();
-    const suggestions = getTextSuggestions();
+    const uiLang = selectedLanguage || detectBrowserLanguage();
+    const messageLang = messageLanguageForCountry(selectedComposeCountry);
+    const preview = getTextSuggestions(uiLang);
+    const outgoing = getTextSuggestions(messageLang);
     const bodyEl = document.getElementById('composeBody');
     const current = bodyEl ? bodyEl.value : '';
+    const hint = document.getElementById('chooseTemplateHint');
+    if (hint) hint.textContent = composeTemplateHint(uiLang);
     list.innerHTML = '';
-    suggestions.forEach((sentence, index) => {
+    preview.forEach((sentence, index) => {
+        const outgoingSentence = outgoing[index] || sentence;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'compose-template';
         btn.dataset.index = String(index);
-        if (current && current === sentence) btn.classList.add('is-selected');
-        btn.setAttribute('aria-pressed', current === sentence ? 'true' : 'false');
+        const selected = !!(current && current === outgoingSentence);
+        if (selected) btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
         const label = document.createElement('span');
         label.className = 'compose-template-label';
-        label.textContent = getTranslation(lang, 'templateLabel', { n: index + 1 });
+        label.textContent = getTranslation(uiLang, 'templateLabel', { n: index + 1 });
         const text = document.createElement('span');
         text.className = 'compose-template-text';
         text.textContent = sentence;
         btn.appendChild(label);
         btn.appendChild(text);
-        btn.addEventListener('click', () => applyComposeTemplate(sentence));
+        if (outgoingSentence !== sentence) {
+            const sent = document.createElement('span');
+            sent.className = 'compose-template-sent';
+            sent.lang = messageLang;
+            sent.textContent = outgoingSentence;
+            btn.appendChild(sent);
+        }
+        btn.addEventListener('click', () => applyComposeTemplate(outgoingSentence));
         list.appendChild(btn);
     });
 }
@@ -1464,17 +1515,19 @@ function applyComposeTemplate(sentence) {
     const bodyEl = document.getElementById('composeBody');
     if (bodyEl) bodyEl.value = sentence;
     document.querySelectorAll('#composeTemplateList .compose-template').forEach((btn) => {
-        const text = btn.querySelector('.compose-template-text');
-        const selected = !!(text && text.textContent === sentence);
+        const sent = btn.querySelector('.compose-template-sent');
+        const preview = btn.querySelector('.compose-template-text');
+        const outgoing = sent ? sent.textContent : (preview ? preview.textContent : '');
+        const selected = outgoing === sentence;
         btn.classList.toggle('is-selected', selected);
         btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
     });
     if (bodyEl) bodyEl.focus({ preventScroll: true });
 }
 
-function getTextSuggestions() {
-    const lang = selectedLanguage || detectBrowserLanguage();
-    const langData = translations[lang] || translations.en;
+function getTextSuggestions(lang) {
+    const useLang = lang || selectedLanguage || detectBrowserLanguage();
+    const langData = translations[useLang] || translations.en;
     const roleKey = selectedRole === 'farmer' ? 'farmer' : 'consumer';
     const list = langData[roleKey] || translations.en[roleKey] || [];
     return Array.isArray(list) ? list : [];
